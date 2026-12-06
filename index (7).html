@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS Automation Solutions</title>
+<meta name="description" content="DS Automation Solutions — desarrollo web, automatización, sistemas a la medida y soporte técnico.">
+<meta property="og:title" content="DS Automation Solutions">
+<meta property="og:description" content="Desarrollo web, automatización, sistemas a la medida y soporte técnico bilingüe (ES/EN).">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230f1a33'/%3E%3Ctext x='20' y='27' font-family='Arial,sans-serif' font-size='15' font-weight='700' fill='%2300E5FF' text-anchor='middle'%3EDS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium dark-tech studio — confident, clear, trustworthy, not playful
+   IDEA: a live control room — the page behaves like the systems DS builds
+   PICTURE: orbiting rings around a glowing operations dashboard, over a particle network
+   COLOUR+TYPE: layered navy panels, blue #3D7EFF + cyan #00E5FF light; Exo 2 headings, Mulish body
+   LAYOUT: sticky glass nav, hero, services, stack strip, projects with UI mockups, process, contact anchor, chat */
+:root{color-scheme:dark;--bg:#050914;--section:#081120;--panel:#0f1a33;--panel-l:#162447;--blue:#3D7EFF;--cyan:#00E5FF;--text:#F3F7FF;--muted:#C2CEE3;--dim:#8C9AB5;--border:rgba(255,255,255,.12);--ok:#2EE59D;--grad:linear-gradient(120deg,var(--blue),var(--cyan))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--text);font:16px/1.65 "Mulish",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(900px 600px at 85% -5%,rgba(61,126,255,.16),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(0,229,255,.08),transparent 60%),var(--bg)}
+h1,h2,h3{font-family:"Exo 2",sans-serif;line-height:1.08;margin:0;text-wrap:balance;color:#fff}
+p{margin:0;color:var(--muted)}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(64px,8vw,112px) 0;position:relative}
+.band.alt{background:linear-gradient(180deg,var(--section),#0a1428);border-block:1px solid rgba(255,255,255,.06)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--cyan);margin-bottom:14px}
+.kicker::before{content:"";width:22px;height:2px;background:var(--grad);border-radius:2px}
+.h2{font-size:clamp(30px,4vw,46px)}.lead{font-size:17px;max-width:62ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:700 15px "Mulish",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn.pri{background:var(--grad);color:#03101f;box-shadow:0 10px 30px rgba(0,229,255,.25)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,229,255,.38)}
+.btn.ghost{background:rgba(255,255,255,.04);border-color:var(--border);color:var(--text)}
+.btn.ghost:hover{border-color:rgba(0,229,255,.5);background:rgba(0,229,255,.07)}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.card{position:relative;background:linear-gradient(145deg,rgba(22,36,71,.85),rgba(10,18,38,.85));border:1px solid var(--border);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden;transition:transform .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(0,229,255,.10),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before{opacity:1}.card:hover{border-color:rgba(0,229,255,.32)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ═════════ NAV ═════════ -->
+<style>
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(5,9,20,.72);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 17px "Exo 2",sans-serif;color:#fff;margin-right:auto}
+.logo small{display:block;font:600 11px "Mulish",sans-serif;color:var(--dim);letter-spacing:.02em}
+.logo svg{width:38px;height:38px;flex:none}
+.links{display:flex;gap:4px}
+.links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px;transition:color .2s,background .2s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.lang{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--border)}
+.lang button{border:0;background:none;color:var(--dim);font:700 13px "Mulish",sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;min-width:44px}
+.lang button[aria-pressed=true]{background:var(--grad);color:#03101f}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#fff;cursor:pointer}
+@media(max-width:900px){.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;padding:12px max(5vw,16px) 20px;background:rgba(5,9,20,.97);border-bottom:1px solid var(--border)}.links.open{display:flex}.menu-btn{display:grid;place-items:center}.nav .cta{display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="DS Automation Solutions">
+      <svg viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D7EFF"/><stop offset="1" stop-color="#00E5FF"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="11" fill="#0f1a33" stroke="url(#lg)" stroke-width="1.5"/><path d="M11 12h6.5a8 8 0 010 16H11z" fill="none" stroke="url(#lg)" stroke-width="2.6"/><path d="M30 14.5c-1.3-1.7-6.8-2.2-6.8 1.3 0 3.6 7.3 2.4 7.3 6.4 0 3.8-6 3.6-7.6 1.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>DS Automation<small>Solutions</small></span>
+    </a>
+    <nav class="links" id="links">
+      <a href="#servicios" data-en="Services">Servicios</a>
+      <a href="#proyectos" data-en="Projects">Proyectos</a>
+      <a href="#proceso" data-en="Process">Proceso</a>
+      <a href="#contacto" data-en="Contact">Contacto</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="btn pri cta" type="button" data-open-chat data-en="Get a quote">Cotizar</button>
+    <button class="menu-btn" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<!-- ═════════ HERO ═════════ -->
+<style>
+.hero{position:relative;overflow:hidden;padding:clamp(48px,7vw,96px) 0 clamp(64px,8vw,110px)}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid rgba(0,229,255,.3);background:rgba(0,229,255,.07);font-weight:700;font-size:13.5px;color:#BFF7FF;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(46,229,157,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(46,229,157,0)}100%{box-shadow:0 0 0 0 rgba(46,229,157,0)}}
+.hero h1{font-size:clamp(38px,5.6vw,66px);font-weight:800;letter-spacing:-.01em}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:18px;margin-top:20px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,40px);margin-top:42px;padding-top:26px;border-top:1px solid var(--border)}
+.stats b{display:block;font:800 32px "Exo 2",sans-serif;color:#fff;line-height:1}
+.stats span{font-size:14px;color:var(--dim)}
+.orbit{position:relative;width:100%;max-width:540px;aspect-ratio:1;margin-inline:auto}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(0,229,255,.22);inset:var(--i);animation:spin var(--s) linear infinite}
+.ring::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--c,var(--cyan));box-shadow:0 0 16px var(--c,var(--cyan))}
+.ring.d{border-style:dashed;border-color:rgba(61,126,255,.3)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.22),rgba(61,126,255,.08) 55%,transparent 70%);filter:blur(10px)}
+.dash{position:absolute;left:50%;top:50%;width:66%;transform:translate(-50%,-50%);padding:16px;border-radius:18px;background:linear-gradient(150deg,rgba(22,36,71,.95),rgba(10,18,38,.95));border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.dash header{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.dash header i{width:8px;height:8px;border-radius:50%;background:#2a3a63}.dash header i:first-child{background:#ff5f7a}.dash header i:nth-child(2){background:#ffcb5c}.dash header i:nth-child(3){background:var(--ok)}
+.dash header span{margin-left:auto;font-size:11px;color:var(--dim);font-weight:700}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{padding:10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.kpi small{display:block;font-size:10.5px;color:var(--dim);font-weight:700}.kpi b{font:700 19px "Exo 2",sans-serif}
+.kpi b em{font-style:normal;font-size:11px;color:var(--ok);margin-left:4px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:72px;margin-top:12px;padding:8px;border-radius:12px;background:rgba(255,255,255,.03)}
+.bars i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--cyan),var(--blue));height:var(--h);transform-origin:bottom;animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes grow{from{transform:scaleY(0)}}
+.flt{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(15,26,51,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 40px rgba(0,0,0,.4);font-size:13px;font-weight:700;white-space:nowrap;animation:bob 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.flt small{display:block;font-weight:600;color:var(--dim);font-size:11px}
+.flt .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(0,229,255,.12);color:var(--cyan);flex:none}
+.flt .ic svg{width:16px;height:16px}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.f1{top:7%;left:-2%}.f2{top:44%;right:-4%;--d:-2s}.f3{bottom:6%;left:6%;--d:-4s}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.orbit{max-width:440px}}
+@media(max-width:520px){.f1{left:0}.f2{right:0}.flt{font-size:12px;padding:8px 10px}.dash{width:76%}}
+</style>
+<section class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="rv">
+      <div class="pill"><i></i><span data-en="Web · Automation · Custom systems">Web · Automatización · Sistemas a medida</span></div>
+      <h1 data-en="Technology that makes your business <span>work smarter</span>">Tecnología que hace que tu negocio <span>trabaje mejor</span></h1>
+      <p class="lead" data-en="We build modern websites, automations and custom systems that cut manual work, reduce errors and give you real control of your business.">Creamos páginas web modernas, automatizaciones y sistemas a la medida que eliminan trabajo manual, reducen errores y te dan control real de tu negocio.</p>
+      <div class="actions">
+        <a class="btn pri mail" href="mailto:hellodsautomate@gmail.com?subject=Nuevo%20proyecto%20—%20DS%20Automation%20Solutions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-en="Email us about your project">Escríbenos por correo</span></a>
+        <a class="btn ghost" href="#proyectos" data-en="See projects">Ver proyectos</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="4">0</b><span data-en="core services">servicios principales</span></div>
+        <div><b>100%</b><span data-en="custom-built, no templates">a la medida, sin plantillas</span></div>
+        <div><b>ES/EN</b><span data-en="bilingual support">atención bilingüe</span></div>
+      </div>
+    </div>
+    <div class="orbit rv" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="ring" style="--i:0;--s:46s"></div>
+      <div class="ring d" style="--i:9%;--s:32s;--c:var(--blue);animation-direction:reverse"></div>
+      <div class="ring" style="--i:18%;--s:24s;--c:#7FB2FF"></div>
+      <div class="dash">
+        <header><i></i><i></i><i></i><span data-en="Operations panel">Panel de operaciones</span></header>
+        <div class="kpis">
+          <div class="kpi"><small data-en="Orders today">Órdenes hoy</small><b>128<em>+12%</em></b></div>
+          <div class="kpi"><small data-en="Paid invoices">Facturas pagadas</small><b>96%</b></div>
+        </div>
+        <div class="bars"><i style="--h:38%;--d:.1s"></i><i style="--h:55%;--d:.2s"></i><i style="--h:46%;--d:.3s"></i><i style="--h:70%;--d:.4s"></i><i style="--h:62%;--d:.5s"></i><i style="--h:84%;--d:.6s"></i><i style="--h:95%;--d:.7s"></i></div>
+      </div>
+      <div class="flt f1"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg></span><div><span data-en="New lead captured">Nuevo cliente potencial</span><small data-en="via website assistant">desde el asistente web</small></div></div>
+      <div class="flt f2"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8a6 6 0 0110.5-4M14 8a6 6 0 01-10.5 4M12 1v3h-3M4 15v-3h3"/></svg></span><div><span data-en="Inventory synced">Inventario sincronizado</span><small data-en="real time">en tiempo real</small></div></div>
+      <div class="flt f3"><span class="ic" style="background:rgba(46,229,157,.12);color:var(--ok)"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg></span><div><span data-en="System online">Sistema en línea</span><small data-en="monitored support">soporte monitoreado</small></div></div>
+    </div>
+  </div>
+  <p class="wrap" style="position:relative;margin-top:18px;font-size:12.5px;color:var(--dim)" data-en="Dashboard figures are illustrative.">Las cifras del panel son ilustrativas.</p>
+</section>
+
+<!-- ═════════ SERVICES ═════════ -->
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:48px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.svc .card{padding:28px 24px}
+.svc .card:hover{transform:translateY(-6px)}
+.svc .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(61,126,255,.22),rgba(0,229,255,.12));border:1px solid rgba(0,229,255,.25);color:var(--cyan);margin-bottom:22px}
+.svc .ic svg{width:24px;height:24px}
+.svc h3{font-size:21px;margin-bottom:10px}
+.svc p{font-size:15px}
+.svc ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:14px;color:var(--text)}
+.svc li{display:flex;gap:9px;align-items:baseline}.svc li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--cyan);transform:translateY(-2px)}
+@media(max-width:1060px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="servicios">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker" data-en="What we do">Lo que hacemos</div><h2 class="h2" data-en="Solutions built around your business">Soluciones construidas alrededor de tu negocio</h2></div>
+      <p class="lead" style="max-width:44ch" data-en="From your first website to the system that runs your daily operations.">Desde tu primera página web hasta el sistema que maneja tu operación diaria.</p>
+    </div>
+    <div class="svc">
+      <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div>
+        <h3 data-en="Web Development">Desarrollo Web</h3>
+        <p data-en="Modern, fast, mobile-first websites tailored to each business.">Páginas modernas, rápidas y adaptadas a celular, hechas para cada negocio.</p>
+        <ul><li data-en="Responsive design">Diseño responsive</li><li data-en="Bilingual sites">Sitios bilingües</li><li data-en="Booking & contact flows">Citas y contacto integrados</li></ul></article>
+      <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></div>
+        <h3 data-en="Automation">Automatización</h3>
+        <p data-en="Digital workflows that cut manual work, reduce errors and improve control.">Flujos digitales que reducen trabajo manual y errores, y mejoran el control.</p>
+        <ul><li data-en="Repetitive tasks, automated">Tareas repetitivas automáticas</li><li data-en="Alerts & reports">Alertas y reportes</li><li data-en="Connected tools">Herramientas conectadas</li></ul></article>
+      <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+        <h3 data-en="Custom Systems">Sistemas a Medida</h3>
+        <p data-en="Internal apps to manage orders, clients, invoices, inventory and reports.">Aplicaciones internas para pedidos, clientes, facturas, inventario y reportes.</p>
+        <ul><li data-en="Real-time dashboards">Paneles en tiempo real</li><li data-en="Installable PWAs">PWAs instalables</li><li data-en="Supabase backends">Backend con Supabase</li></ul></article>
+      <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <h3 data-en="Technical Support">Soporte Técnico</h3>
+        <p data-en="Ongoing, reliable support to keep every tool running smoothly.">Soporte continuo y confiable para que todo siga funcionando.</p>
+        <ul><li data-en="Maintenance & updates">Mantenimiento y mejoras</li><li data-en="Fast response">Respuesta rápida</li><li data-en="Post-launch care">Acompañamiento post-entrega</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ STACK STRIP ═════════ -->
+<style>
+.strip{padding:26px 0;border-bottom:1px solid rgba(255,255,255,.06);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:56px;width:max-content;animation:slide 32s linear infinite}
+.track span{font:700 18px "Exo 2",sans-serif;color:#5d6d8f;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.track span::after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(0,229,255,.5)}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="strip" aria-label="Tecnologías"><div class="track" id="track"></div></div>
+
+<!-- ═════════ PROJECTS ═════════ -->
+<style>
+.proj{display:grid;gap:clamp(40px,6vw,80px)}
+.pr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.pr:nth-child(even) .shot{order:2}
+.shot{padding:12px;border-radius:22px}
+.shot:hover{transform:translateY(-4px) rotate(-.4deg)}
+.bar{display:flex;align-items:center;gap:6px;padding:4px 6px 12px}
+.bar i{width:9px;height:9px;border-radius:50%;background:#2a3a63}
+.bar span{flex:1;margin-left:8px;padding:5px 12px;border-radius:8px;background:rgba(255,255,255,.05);font-size:11.5px;color:var(--dim);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.screen{border-radius:14px;background:#0a1326;border:1px solid rgba(255,255,255,.07);padding:14px;min-height:260px;font-size:12px;overflow:hidden}
+.tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);color:#BFF7FF;margin:0 6px 6px 0}
+.pr h3{font-size:clamp(26px,3vw,34px);margin:14px 0 12px}
+.pr .lab{font-size:13px;font-weight:700;color:var(--cyan)}
+.pts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.pts li{display:flex;gap:12px;color:var(--text);font-size:15px}
+.pts svg{flex:none;width:20px;height:20px;color:var(--ok);margin-top:2px}
+/* mock UIs */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.col{background:rgba(255,255,255,.03);border-radius:10px;padding:8px}
+.col h4{margin:0 0 8px;font:700 11px "Mulish";color:var(--dim);display:flex;justify-content:space-between}
+.tk{background:#13213f;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:8px;margin-bottom:6px}
+.tk b{display:block;font-size:12px;color:#fff}.tk span{color:var(--dim);font-size:10.5px}
+.tk i{display:block;height:3px;border-radius:2px;margin-top:6px;background:var(--c)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#fff;font-weight:700;font-size:13px}
+.chip{font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(46,229,157,.12);color:var(--ok);font-weight:700}
+.row{display:grid;grid-template-columns:1.2fr .6fr 1.2fr;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--muted)}
+.row.h{color:var(--dim);font-weight:700;font-size:10.5px}
+.meter{height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}.meter i{display:block;height:100%;background:var(--grad);width:var(--w)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.mini div{background:rgba(255,255,255,.04);border-radius:9px;padding:8px}.mini small{display:block;color:var(--dim);font-size:10px}.mini b{color:#fff;font-size:15px;font-family:"Exo 2"}
+.site{background:linear-gradient(135deg,#1a1206,#0b0b12 60%);border-radius:10px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.site h5{margin:0;font:800 17px "Exo 2";color:#fff;line-height:1.1}.site p{font-size:11px;margin:6px 0 10px}
+.site .b{display:inline-block;padding:6px 12px;border-radius:999px;background:#FFB020;color:#1a1206;font-weight:800;font-size:11px}
+.svs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.svs div{background:rgba(255,255,255,.04);border-radius:9px;padding:10px;color:var(--muted);font-size:11px;font-weight:700}
+.svs div::before{content:"";display:block;width:18px;height:18px;border-radius:6px;background:rgba(255,176,32,.2);margin-bottom:6px}
+@media(max-width:900px){.pr{grid-template-columns:minmax(0,1fr)}.pr:nth-child(even) .shot{order:0}}
+@media(max-width:480px){.cols{grid-template-columns:1fr 1fr}.cols .col:last-child{display:none}.row{grid-template-columns:1fr .5fr 1fr}}
+</style>
+<section class="band" id="proyectos">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker" data-en="Featured work">Trabajo destacado</div><h2 class="h2" data-en="Real systems for real businesses">Sistemas reales para negocios reales</h2></div>
+    </div>
+    <div class="proj">
+      <article class="pr rv">
+        <div class="card shot"><div class="bar"><i></i><i></i><i></i><span>autoservice-pro / panel</span></div>
+          <div class="screen">
+            <div class="top"><span data-en="Service floor · today">Taller · hoy</span><span class="chip" data-en="● Live">● En vivo</span></div>
+            <div class="cols">
+              <div class="col"><h4><span data-en="Waiting">En espera</span><span>2</span></h4><div class="tk" style="--c:#FFB020"><b>AB-412</b><span data-en="Oil change">Cambio de aceite</span><i></i></div><div class="tk" style="--c:#FFB020"><b>KX-908</b><span data-en="Brakes">Frenos</span><i></i></div></div>
+              <div class="col"><h4><span data-en="In service">En servicio</span><span>2</span></h4><div class="tk" style="--c:var(--blue)"><b>MT-220</b><span data-en="Alignment">Alineación</span><i></i></div><div class="tk" style="--c:var(--blue)"><b>RL-517</b><span data-en="Diagnostics">Diagnóstico</span><i></i></div></div>
+              <div class="col"><h4><span data-en="Ready">Listo</span><span>1</span></h4><div class="tk" style="--c:var(--ok)"><b>ZD-031</b><span data-en="Paid ✓">Pagado ✓</span><i></i></div></div>
+            </div>
+          </div></div>
+        <div>
+          <span class="lab" data-en="Internal system · Auto workshop">Sistema interno · Taller automotriz</span>
+          <h3>AutoService Pro</h3>
+          <p data-en="A real-time system that connects the service floor with administration for a car workshop.">Un sistema en tiempo real que conecta el taller con la administración de un servicio automotriz.</p>
+          <ul class="pts">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg><span data-en="Eliminated paper workflows">Eliminó los procesos en papel</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg><span data-en="Better payment control">Mejor control de pagos</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg><span data-en="Live updates between floor and office">Actualizaciones en vivo entre taller y oficina</span></li>
+          </ul>
+          <div style="margin-top:20px"><span class="tag">Supabase</span><span class="tag">Realtime</span><span class="tag">Dashboard</span></div>
+        </div>
+      </article>
+
+      <article class="pr rv">
+        <div class="card shot"><div class="bar"><i></i><i></i><i></i><span>freshtrack / inventario</span></div>
+          <div class="screen">
+            <div class="mini"><div><small data-en="Customers">Clientes</small><b>48</b></div><div><small data-en="Invoices">Facturas</small><b>312</b></div><div><small data-en="Products">Productos</small><b>64</b></div></div>
+            <div class="row h"><span data-en="Product">Producto</span><span data-en="Boxes">Cajas</span><span data-en="Stock (FIFO)">Stock (FIFO)</span></div>
+            <div class="row"><span data-en="Tomato">Tomate</span><span>120</span><div class="meter"><i style="--w:82%"></i></div></div>
+            <div class="row"><span data-en="Avocado">Aguacate</span><span>64</span><div class="meter"><i style="--w:48%"></i></div></div>
+            <div class="row"><span>Mango</span><span>38</span><div class="meter"><i style="--w:30%"></i></div></div>
+            <div class="row" style="border:0"><span data-en="Pepper">Pimentón</span><span>91</span><div class="meter"><i style="--w:66%"></i></div></div>
+          </div></div>
+        <div>
+          <span class="lab" data-en="PWA · Produce distribution">PWA · Distribución de productos</span>
+          <h3>Fresh Market Manager</h3>
+          <p data-en="FreshTrack: a complete progressive web app for a produce distributor, with customers, invoices and inventory in one place.">FreshTrack: una app web progresiva completa para un distribuidor de frutas y verduras, con clientes, facturas e inventario en un solo lugar.</p>
+          <ul class="pts">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg><span data-en="FIFO stock allocation on every invoice">Asignación de stock FIFO en cada factura</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg><span data-en="CSV export and printable invoices">Exportación CSV y facturas imprimibles</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg><span data-en="Installable on phone and desktop">Instalable en celular y computadora</span></li>
+          </ul>
+          <div style="margin-top:20px"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Tailwind</span><span class="tag">Supabase</span></div>
+        </div>
+      </article>
+
+      
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ PROCESS ═════════ -->
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;top:34px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.45),rgba(61,126,255,.45),transparent)}
+.step{padding:26px 22px;text-align:center}
+.num{position:relative;width:68px;height:68px;margin:-4px auto 18px;border-radius:50%;display:grid;place-items:center;font:800 22px "Exo 2";color:#fff;background:radial-gradient(circle at 30% 30%,#1e3366,#0b1530);border:1px solid rgba(0,229,255,.4);box-shadow:0 0 0 6px rgba(0,229,255,.06),0 0 30px rgba(0,229,255,.18)}
+.step h3{font-size:20px;margin-bottom:8px}.step p{font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="proceso">
+  <div class="wrap">
+    <div class="head rv"><div><div class="kicker" data-en="How we work">Cómo trabajamos</div><h2 class="h2" data-en="A clear process, from idea to support">Un proceso claro, de la idea al soporte</h2></div></div>
+    <div class="steps">
+      <div class="card step rv"><div class="num">1</div><h3 data-en="Analyze">Analizar</h3><p data-en="We understand the problem and define the right solution.">Entendemos el problema y definimos la solución correcta.</p></div>
+      <div class="card step rv"><div class="num">2</div><h3 data-en="Design">Diseñar</h3><p data-en="We create the structure and system architecture.">Creamos la estructura y la arquitectura del sistema.</p></div>
+      <div class="card step rv"><div class="num">3</div><h3 data-en="Build">Construir</h3><p data-en="We develop and deliver a fully tested product.">Desarrollamos y entregamos un producto probado.</p></div>
+      <div class="card step rv"><div class="num">4</div><h3 data-en="Support">Acompañar</h3><p data-en="Continuous support after delivery.">Soporte continuo después de la entrega.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CONTACT ═════════ -->
+<style>
+.contact{position:relative;padding:clamp(36px,6vw,72px);border-radius:28px;text-align:center;overflow:hidden;background:radial-gradient(600px 300px at 50% 0%,rgba(0,229,255,.22),transparent 70%),linear-gradient(145deg,#14285a,#0b1734 60%,#0a1530);border:1px solid rgba(0,229,255,.35);box-shadow:0 30px 90px rgba(0,229,255,.12),inset 0 1px 0 rgba(255,255,255,.1)}
+.contact::after{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:conic-gradient(from 180deg,transparent,rgba(0,229,255,.12),transparent 30%);animation:spin 18s linear infinite;pointer-events:none}
+.contact>*{position:relative;z-index:1}
+.contact h2{font-size:clamp(30px,4.4vw,50px);max-width:20ch;margin:0 auto}
+.contact .lead{margin:16px auto 0}
+.contact .actions{justify-content:center}
+.lines{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:26px;font-weight:700;color:var(--text)}
+.lines span{display:flex;align-items:center;gap:8px;white-space:nowrap}.lines small{color:var(--dim);font-weight:600}
+</style>
+<section class="band" id="contacto">
+  <div class="wrap">
+    <div class="contact rv">
+      <div class="kicker" style="justify-content:center" data-en="Let's build it">Construyámoslo</div>
+      <h2 data-en="Ready to take your business to the next level?">¿Listo para llevar tu negocio al siguiente nivel?</h2>
+      <p class="lead" data-en="Tell us what you need. Engineer Luis will review your project and get back to you with a clear proposal.">Cuéntanos qué necesitas. El Ingeniero Luis revisará tu proyecto y te responderá con una propuesta clara.</p>
+      <div class="actions">
+        <a class="btn pri mail" href="mailto:hellodsautomate@gmail.com?subject=Nuevo%20proyecto%20—%20DS%20Automation%20Solutions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-en="Send an email">Enviar correo</span></a>
+        
+        <button class="btn ghost" type="button" data-open-chat><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-en="Chat with Alex">Hablar con Alex</span></button>
+      </div>
+      <div class="lines"><span><small data-en="Email">Correo</small>hellodsautomate@gmail.com</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ FOOTER ═════════ -->
+<style>
+footer{border-top:1px solid rgba(255,255,255,.07);padding:32px 0;font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}footer a:hover{color:#fff}
+</style>
+<footer><div class="wrap"><span>© 2026 DS Automation Solutions</span><nav><a href="#servicios" data-en="Services">Servicios</a><a href="#proyectos" data-en="Projects">Proyectos</a><a href="#proceso" data-en="Process">Proceso</a><a href="#contacto" data-en="Contact">Contacto</a></nav></div></footer>
+
+<!-- ═════════ CHAT ═════════ -->
+<style>
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;background:var(--grad);color:#03101f;display:grid;place-items:center;box-shadow:0 14px 40px rgba(0,229,255,.35);transition:transform .25s}
+.fab:hover{transform:scale(1.06)}.fab svg{width:26px;height:26px}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--cyan);animation:halo 2.4s infinite}
+@keyframes halo{to{transform:scale(1.5);opacity:0}}
+.fab .dot{position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
+.chat{position:fixed;right:20px;bottom:96px;z-index:61;width:min(390px,calc(100vw - 24px));height:min(610px,calc(100dvh - 120px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(15,26,51,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(0,0,0,.55);opacity:0;transform:translateY(18px) scale(.97);pointer-events:none;transition:opacity .3s,transform .3s}
+.chat.open{opacity:1;transform:none;pointer-events:auto}
+.chat::before{content:"";height:3px;flex:none;background:linear-gradient(90deg,var(--blue),var(--cyan),#7FB2FF,var(--blue));background-size:300% 100%;animation:hue 6s linear infinite}
+@keyframes hue{to{background-position:300% 0}}
+.ch{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(22,36,71,.6)}
+.av{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 14px "Exo 2";color:#fff;flex:none}
+.av::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(var(--cyan),var(--blue),var(--cyan));animation:spin 4s linear infinite}
+.av::after{content:"";position:absolute;inset:1px;border-radius:50%;background:#0f1a33}
+.av span{position:relative;z-index:1}.av i{position:absolute;z-index:2;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--ok);border:2px solid #0f1a33}
+.ch b{font:700 16px "Exo 2";color:#fff;display:block}.ch small{color:var(--ok);font-size:12px;font-weight:700}
+.x{margin-left:auto;width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:20px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.day{align-self:center;font-size:11px;font-weight:700;color:var(--dim);padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.05)}
+.m{display:flex;gap:8px;align-items:flex-end;max-width:88%;animation:pop .3s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.m.u{align-self:flex-end;flex-direction:row-reverse}
+.m .mav{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 10px "Exo 2";background:var(--grad);color:#03101f}
+.bub{padding:10px 14px;border-radius:16px 16px 16px 4px;background:#1b2b52;border:1px solid rgba(255,255,255,.08);border-left:2px solid var(--cyan);color:#EEF3FF;font-size:14.5px;line-height:1.5}
+.m.u .bub{border-radius:16px 16px 4px 16px;background:linear-gradient(135deg,#2f6bf0,#1f8fd8);border:0;color:#fff}
+.t{font-size:10.5px;color:var(--dim);margin-top:4px}.m.u .t{text-align:right}
+.typing .bub{display:flex;gap:4px;padding:14px}.typing .bub i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dots 1.2s infinite}
+.typing .bub i:nth-child(2){animation-delay:.15s}.typing .bub i:nth-child(3){animation-delay:.3s}
+@keyframes dots{30%{transform:translateY(-5px);opacity:1}60%,100%{opacity:.4}}
+.opts{display:grid;gap:8px;margin-left:36px;max-width:80%}
+.opts p{font-size:13.5px;color:var(--muted)}
+.opts a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.opts a svg{width:18px;height:18px;flex:none}
+.opts .w{background:#1FAF5A;color:#fff}.opts .e{background:rgba(255,255,255,.06);border:1px solid var(--border);color:#fff}
+.opts small{display:block;font-weight:600;font-size:11.5px;opacity:.85}
+.sug{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.sug:empty{display:none}
+.sug button{flex:none;border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.07);color:#CFF8FF;border-radius:999px;padding:8px 14px;font:700 13px "Mulish";cursor:pointer;min-height:38px}
+.sug button:hover{background:rgba(0,229,255,.16)}
+.cf{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+.cf input{flex:1;min-height:46px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#fff;padding:0 18px;font:16px "Mulish"}
+.cf input:focus{outline:none;border-color:rgba(0,229,255,.55)}
+.cf button{width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#03101f;cursor:pointer;display:grid;place-items:center;transition:transform .25s}
+.cf button:hover{transform:rotate(-12deg)}.cf button:disabled{opacity:.5}
+@media(max-width:520px){.chat{right:8px;left:8px;width:auto;bottom:88px;height:calc(100dvh - 104px)}.fab{right:14px;bottom:14px}}
+</style>
+<button class="fab" id="fab" type="button" aria-label="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="3"/></svg><span class="dot"></span></button>
+<div class="chat" id="chat" role="dialog" aria-label="Alex — DS Automation">
+  <div class="ch"><div class="av"><span>DS</span><i></i></div><div><b>Alex · DS Automation</b><small data-en="● Online · replies in seconds">● En línea · responde en segundos</small></div><button class="x" id="chatX" type="button" aria-label="Cerrar">×</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="sug" id="sug"></div>
+  <form class="cf" id="cf" autocomplete="off"><input id="ci" type="text" data-ph-es="Escribe tu mensaje…" data-ph-en="Type your message…" placeholder="Escribe tu mensaje…" aria-label="Mensaje"><button id="cs" type="submit" aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button></form>
+</div>
+
+<script>
+{
+/* ══════════ CONFIG ══════════ */
+const EMAIL = 'hellodsautomate@gmail.com';
+/* Supabase connection — project URL + publishable key (safe for browsers; table is insert-only by RLS). */
+const SUPABASE_URL = 'https://hcqzdjwfaodzeqelexyp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_x8NP2JUpzYHTrDuD0CT4NA_i2M2ohb2';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang = 'es';
+
+/* ══════════ LANGUAGE TOGGLE ══════════ */
+const i18n = $$('[data-en]');
+i18n.forEach(n => n.dataset.es = n.innerHTML);
+function mailLink(extra){
+  const subject = lang === 'es' ? 'Nuevo proyecto — DS Automation Solutions' : 'New project — DS Automation Solutions';
+  const body = extra || (lang === 'es' ? 'Hola, me interesa un proyecto con DS Automation.' : "Hi, I'm interested in a project with DS Automation.");
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  i18n.forEach(n => n.innerHTML = n.dataset[l]);
+  $$('[data-ph-es]').forEach(n => n.placeholder = n.dataset['ph' + (l === 'es' ? 'Es' : 'En')]);
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  $$('a.mail').forEach(a => a.href = mailLink());
+  try { localStorage.setItem('ds-lang', l); } catch(e){}
+  if (!mem.started) renderWelcome();
+}
+$$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+/* ══════════ NAV ══════════ */
+const menuBtn = $('#menuBtn'), links = $('#links');
+menuBtn.addEventListener('click', () => { const o = links.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+
+/* ══════════ STACK STRIP ══════════ */
+const stack = ['React','TypeScript','Vite','Tailwind CSS','Supabase','PWA','Node.js','JavaScript','HTML5 / CSS3','Realtime APIs'];
+$('#track').innerHTML = [...stack, ...stack].map(s => `<span>${s}</span>`).join('');
+
+/* ══════════ REVEAL + COUNTERS ══════════ */
+const revealObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); revealObs.unobserve(e.target);
+}), { threshold: .12 });
+$$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; revealObs.observe(el); });
+const countObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, end = +el.dataset.count, t0 = performance.now();
+  const tick = now => { const p = Math.min(1, (now - t0) / 1200); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+  reduce ? el.textContent = end : requestAnimationFrame(tick);
+  countObs.unobserve(el);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => countObs.observe(el));
+
+/* ══════════ CARD SPOTLIGHT ══════════ */
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.card'); if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+});
+
+/* ══════════ PARTICLE NETWORK ══════════ */
+const cv = $('#net'), cx = cv.getContext('2d');
+let pts = [], W = 0, H = 0, running = true;
+function sizeNet(){
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  const n = Math.min(70, Math.round(W * H / 16000));
+  pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 }));
+  if (reduce) drawNet();
+}
+function drawNet(){
+  cx.clearRect(0, 0, W, H);
+  for (const p of pts){
+    if (!reduce){ p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+    cx.fillStyle = 'rgba(0,229,255,.7)'; cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 7); cx.fill();
+  }
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++){
+    const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d < 130){ cx.strokeStyle = `rgba(61,126,255,${(1 - d / 130) * .35})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+  }
+}
+function loop(){ if (running) drawNet(); requestAnimationFrame(loop); }
+const netRO = new ResizeObserver(sizeNet); netRO.observe(cv);
+const netIO = new IntersectionObserver(es => { running = es[0].isIntersecting; }); netIO.observe(cv);
+if (!reduce) requestAnimationFrame(loop);
+
+/* ══════════ CHAT — STRINGS ══════════ */
+const S = {
+  es: {
+    today: 'Hoy',
+    welcome: '¡Hola! Soy Alex, del equipo de DS Automation. 👋\nPuedo ayudarte con tu página web, automatizar procesos o crear un sistema. ¿Qué necesitas?',
+    chips: ['¿Qué hacen?', 'Cotizar', 'Ver proyectos', 'Quiero empezar'],
+    services: ['Página web', 'Sistema a medida', 'Automatización', 'Soporte técnico'],
+    svc: {
+      web: '¡Buena elección! 🌐 Hacemos páginas web modernas, rápidas y pensadas para celular, que ayudan a tu negocio a conseguir más clientes.\n\n¿Ya tienes una página o empezarías desde cero?',
+      system: 'Perfecto 🧩 Creamos sistemas a la medida para manejar pedidos, clientes, facturas, inventario y reportes, todo en un solo lugar.\n\n¿Qué parte de tu negocio te gustaría organizar primero?',
+      automation: 'Me encanta ⚙️ Automatizamos tareas repetitivas para que tu equipo ahorre tiempo y cometa menos errores.\n\n¿Qué tarea te quita más tiempo hoy?',
+      support: 'Claro 🛠️ Damos soporte técnico continuo para que tus herramientas sigan funcionando sin sorpresas.\n\n¿Qué sistema o herramienta necesitas que cuidemos?'
+    },
+    value: {
+      web: 'Perfecto 👍 Con eso podemos proponerte una estructura clara y un diseño que convierta visitas en clientes.',
+      system: 'Perfecto 👍 Ese es justo el tipo de proceso que ordenamos con un sistema propio, como hicimos con AutoService Pro y FreshTrack.',
+      automation: 'Perfecto 👍 Eso se puede automatizar para que deje de depender de trabajo manual.',
+      support: 'Perfecto 👍 Podemos revisarlo y proponerte un plan de soporte que se ajuste a tu negocio.'
+    },
+    startCollect: 'Solo necesito unos datos rápidos para que el equipo pueda contactarte.\n¿Cuál es tu nombre?',
+    askMail: n => `Mucho gusto, ${n} 😊\n¿A qué correo electrónico te podemos contactar?`,
+    badEmail: 'Creo que a ese correo le falta algo (como la @ o el dominio). ¿Lo revisas?',
+    leadDone: n => `¡Listo, ${n}! ✅ Ya tengo tus datos. Solo falta enviarlos: pulsa el botón de abajo y se abrirá tu correo con todo escrito. El Ingeniero Luis te responderá pronto.`,
+    waOnly: 'El correo ya trae tus datos escritos — solo pulsa el botón y envíalo 👇',
+    contact: '¡Con gusto! Puedes escribirnos directamente por correo 👇',
+    price: 'Cada proyecto es distinto, así que el precio depende del alcance: páginas, funciones e integraciones. Te preparamos una cotización sin compromiso. 💬\n\n¿Qué te interesa?',
+    projects: 'Algunos de nuestros trabajos: **AutoService Pro** (sistema para taller) y **FreshTrack** (PWA para distribución de productos). Te llevé a la sección para que los veas 👀\n\n¿Quieres algo parecido para tu negocio?',
+    whatdo: 'Ayudamos a negocios a crecer con tecnología: páginas web, automatizaciones, sistemas a la medida y soporte técnico. ¿Cuál te interesa?',
+    start: '¡Genial que quieras empezar! 🚀 Cuéntame, ¿qué necesitas?',
+    greet: '¡Hola! 👋 ¿Buscas una página web, automatizar algo o un sistema a la medida?',
+    thanks: '¡Con gusto! 😊 Si necesitas algo más, aquí estoy.',
+    fallback: 'No estoy seguro de haber entendido 🤔 ¿Buscas una página web, un sistema, una automatización o soporte?',
+    mailBtn: 'Enviar correo'
+  },
+  en: {
+    today: 'Today',
+    welcome: "Hey there! I'm Alex from the DS Automation team. 👋\nI can help you build a website, automate your business or create a custom system. What are you looking for?",
+    chips: ['What do you do?', 'Get a Quote', 'See projects', 'I want to start'],
+    services: ['Website', 'Custom system', 'Automation', 'Tech support'],
+    svc: {
+      web: "Great choice! 🌐 We build modern, fast, mobile-first websites that help your business win more clients.\n\nDo you already have a site, or would we start from scratch?",
+      system: "Perfect 🧩 We build custom systems to manage orders, clients, invoices, inventory and reports, all in one place.\n\nWhich part of your business would you like to organize first?",
+      automation: "Love it ⚙️ We automate repetitive tasks so your team saves time and makes fewer mistakes.\n\nWhich task takes up most of your time today?",
+      support: "Sure 🛠️ We provide ongoing tech support so your tools keep running without surprises.\n\nWhich system or tool do you need us to look after?"
+    },
+    value: {
+      web: 'Perfect 👍 With that we can propose a clear structure and a design that turns visitors into clients.',
+      system: "Perfect 👍 That's exactly the kind of process we organize with a dedicated system, like we did with AutoService Pro and FreshTrack.",
+      automation: "Perfect 👍 That can be automated so it stops depending on manual work.",
+      support: 'Perfect 👍 We can review it and propose a support plan that fits your business.'
+    },
+    startCollect: "I just need a few quick details so the team can contact you.\nWhat's your name?",
+    askMail: n => `Nice to meet you, ${n} 😊\nWhat email address can we reach you at?`,
+    badEmail: "I think that email is missing something (like the @ or the domain). Could you check it?",
+    leadDone: n => `All set, ${n}! ✅ I have your details. One last tap: the button below opens your email with everything already written. Engineer Luis will get back to you soon.`,
+    waOnly: 'The email already has your details written in — just tap the button and send it 👇',
+    contact: "Happy to help! You can reach us directly by email 👇",
+    price: "Every project is different, so pricing depends on scope: pages, features and integrations. We'll put together a no-commitment quote for you. 💬\n\nWhat are you interested in?",
+    projects: "Some of our work: **AutoService Pro** (workshop system) and **FreshTrack** (produce distribution PWA). I scrolled you to the section so you can take a look 👀\n\nWould you like something similar for your business?",
+    whatdo: 'We help businesses grow with technology: websites, automations, custom systems and tech support. Which one interests you?',
+    start: "Awesome that you want to get started! 🚀 Tell me, what do you need?",
+    greet: "Hi! 👋 Are you looking for a website, to automate something, or a custom system?",
+    thanks: "You're welcome! 😊 If you need anything else, I'm right here.",
+    fallback: "I'm not sure I got that 🤔 Are you looking for a website, a system, an automation or support?",
+    mailBtn: 'Send an email'
+  }
+};
+
+/* ══════════ CHAT — STATE MACHINE ══════════
+   Conversation phases: OPEN → ASKED → FOLLOW → QUALIFY → CLOSE
+   Lead capture:        COLLECT_NAME → COLLECT_PHONE → COLLECT_EMAIL → LEAD_DONE
+   Rule: every phase sends ONE message, then waits for the user. */
+const Ph = { OPEN:'OPEN', ASKED:'ASKED', FOLLOW:'FOLLOW', QUALIFY:'QUALIFY', CLOSE:'CLOSE', COLLECT_NAME:'COLLECT_NAME', COLLECT_EMAIL:'COLLECT_EMAIL', LEAD_DONE:'LEAD_DONE' };
+let phase = Ph.OPEN, busy = false;
+const mem = { started: false, intent: null, lead: { name:'', email:'', service:'', message:'' } };
+
+const INTENTS = [
+  ['thanks',     /^(gracias|thank|thx|ok gracias)/],
+  ['price',      /precio|cu[aá]nto|cost|price|pricing|cotiz|quote|presupuesto|budget/],
+  ['contact',    /contact|hablar con|llamar|call|whatsapp|correo|e-?mail|tel[eé]fono|phone/],
+  ['projects',   /proyecto|project|portafolio|portfolio|trabajos|ejemplos?|examples?|work you/],
+  ['web',        /web|p[aá]gina|sitio|landing|site|tienda online|e-?commerce/],
+  ['system',     /sistema|system|app|aplicaci[oó]n|inventari|inventory|factura|invoice|dashboard|panel|crm|pedidos|orders/],
+  ['automation', /automat|workflow|flujo|proceso|process|bot|tarea|task/],
+  ['support',    /soporte|support|mantenimiento|maintenance|arreglar|fix|ayuda t[eé]cnica/],
+  ['start',      /empezar|comenzar|iniciar|start|begin|quiero un|i want a|i need/],
+  ['whatdo',     /qu[eé] hacen|qu[eé] ofrecen|servicios|what do you|services|what can you/],
+  ['greet',      /^(hola|buenas|buenos|hi|hello|hey|saludos)/]
+];
+const detect = t => { const s = t.toLowerCase(); for (const [k, r] of INTENTS) if (r.test(s)) return k; return null; };
+const SERVICE = ['web', 'system', 'automation', 'support'];
+
+const msgs = $('#msgs'), sug = $('#sug'), ci = $('#ci'), cs = $('#cs');
+const nowTime = () => new Date().toLocaleTimeString(lang === 'es' ? 'es' : 'en', { hour: 'numeric', minute: '2-digit' });
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const fmt = s => esc(s).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+const scrollDown = () => { msgs.scrollTop = msgs.scrollHeight; };
+
+function addMessage(role, text){
+  const d = document.createElement('div');
+  d.className = 'm ' + (role === 'ai' ? 'a' : 'u');
+  d.innerHTML = (role === 'ai' ? '<div class="mav">DS</div>' : '') + `<div><div class="bub">${fmt(text)}</div><div class="t">${nowTime()}</div></div>`;
+  msgs.appendChild(d); scrollDown();
+}
+function setChips(list){
+  sug.innerHTML = (list || []).map(c => `<button type="button">${esc(c)}</button>`).join('');
+}
+const thinkTime = t => Math.min(1700, 550 + t.length * 11);
+
+function botRespond(text, chips, after){
+  busy = true; cs.disabled = true; setChips([]);
+  const ty = document.createElement('div');
+  ty.className = 'm a typing';
+  ty.innerHTML = '<div class="mav">DS</div><div class="bub"><i></i><i></i><i></i></div>';
+  msgs.appendChild(ty); scrollDown();
+  setTimeout(() => {
+    ty.remove(); addMessage('ai', text); setChips(chips);
+    busy = false; cs.disabled = false;
+    if (after) setTimeout(after, 250);
+  }, reduce ? 200 : thinkTime(text));
+}
+
+function renderWelcome(){
+  msgs.innerHTML = `<div class="day">${S[lang].today}</div>`;
+  phase = Ph.OPEN;
+  addMessage('ai', S[lang].welcome);
+  setChips(S[lang].chips);
+}
+
+const MAIL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+function mailAnchor(body){ return `<a class="e" href="${mailLink(body)}">${MAIL_ICON}<span>${S[lang].mailBtn}<small>${EMAIL}</small></span></a>`; }
+
+/* Lead hand-off ending: the visitor's email app opens with the lead summary already written */
+function renderEmailOnly(){
+  const lead = mem.lead;
+  const body = [
+    lead.name && (lang === 'es' ? `Nombre: ${lead.name}` : `Name: ${lead.name}`),
+    lead.email && (lang === 'es' ? `Correo: ${lead.email}` : `Email: ${lead.email}`),
+    lead.service && (lang === 'es' ? `Servicio: ${lead.service}` : `Service: ${lead.service}`),
+    lead.message && (lang === 'es' ? `Mensaje: ${lead.message}` : `Message: ${lead.message}`)
+  ].filter(Boolean).join('\n');
+  const w = document.createElement('div'); w.className = 'opts';
+  w.innerHTML = `<p>${esc(S[lang].waOnly)}</p>${mailAnchor(body)}`;
+  msgs.appendChild(w); scrollDown();
+}
+/* Direct contact intent: email */
+function renderContactOptions(){
+  const w = document.createElement('div'); w.className = 'opts';
+  w.innerHTML = mailAnchor();
+  msgs.appendChild(w); scrollDown();
+}
+
+/* Lead record. The visitor also sends the summary by email (renderEmailOnly).
+   Connect Supabase here later if you want leads saved automatically. */
+function sendLead(lead){
+  console.log('lead_submitted', lead);
+  if (SUPABASE_URL.includes('YOUR-PROJECT') || SUPABASE_KEY === 'YOUR-ANON-KEY') return;
+  fetch(`${SUPABASE_URL}/rest/v1/leads`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ name: lead.name, email: lead.email, service: lead.service, message: lead.message, lang })
+  }).catch(err => console.error('lead_error', err));
+}
+
+function handle(text){
+  const L = S[lang];
+  switch (phase){
+    case Ph.COLLECT_NAME: {
+      mem.lead.name = text.trim().slice(0, 60);
+      phase = Ph.COLLECT_EMAIL;
+      return botRespond(L.askMail(mem.lead.name));
+    }
+    case Ph.COLLECT_EMAIL: {
+      const e = text.trim();
+      if (!e.includes('@') || !e.includes('.')) return botRespond(L.badEmail);
+      mem.lead.email = e;
+      phase = Ph.LEAD_DONE;
+      sendLead({ ...mem.lead });
+      return botRespond(L.leadDone(mem.lead.name), [], renderEmailOnly);
+    }
+    case Ph.FOLLOW: {
+      /* user answered the follow-up → QUALIFY: value + start lead capture, in ONE message */
+      mem.lead.message = text.trim().slice(0, 300);
+      phase = Ph.QUALIFY;
+      const reply = L.value[mem.intent] + '\n\n' + L.startCollect;
+      phase = Ph.COLLECT_NAME;
+      return botRespond(reply);
+    }
+  }
+  const intent = detect(text);
+  if (SERVICE.includes(intent)){
+    mem.intent = intent; mem.lead.service = intent;
+    phase = Ph.FOLLOW;
+    return botRespond(L.svc[intent]);
+  }
+  switch (intent){
+    case 'price':    phase = Ph.ASKED; return botRespond(L.price, L.services);
+    case 'contact':  phase = Ph.CLOSE; return botRespond(L.contact, [], renderContactOptions);
+    case 'projects': phase = Ph.ASKED; $('#proyectos').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return botRespond(L.projects, L.services);
+    case 'thanks':   return botRespond(L.thanks);
+    case 'start':    phase = Ph.ASKED; return botRespond(L.start, L.services);
+    case 'whatdo':   phase = Ph.ASKED; return botRespond(L.whatdo, L.services);
+    case 'greet':    phase = Ph.ASKED; return botRespond(L.greet, L.services);
+    default:         phase = Ph.ASKED; return botRespond(L.fallback, L.services);
+  }
+}
+
+function send(text){
+  text = (text || '').trim();
+  if (!text || busy) return;
+  mem.started = true;
+  addMessage('user', text);
+  handle(text);
+}
+$('#cf').addEventListener('submit', e => { e.preventDefault(); const v = ci.value; ci.value = ''; send(v); });
+sug.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') send(e.target.textContent); });
+
+/* open / close */
+const chat = $('#chat');
+function openChat(){ chat.classList.add('open'); setTimeout(() => ci.focus({ preventScroll: true }), 300); }
+function closeChat(){ chat.classList.remove('open'); }
+$('#fab').addEventListener('click', () => chat.classList.contains('open') ? closeChat() : openChat());
+$('#chatX').addEventListener('click', closeChat);
+$$('[data-open-chat]').forEach(b => b.addEventListener('click', openChat));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeChat(); });
+
+/* ══════════ INIT ══════════ */
+let saved = null; try { saved = localStorage.getItem('ds-lang'); } catch(e){}
+setLang(saved === 'en' ? 'en' : 'es');
+}
+</script>
+</body>
+</html>
